@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaGrowth Pro - Instagram Analytics & Growth</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass { backdrop-filter: blur(10px); }
+        .gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-white mb-4">🚀 InstaGrowth Pro</h1>
+            <p class="text-xl text-purple-200">AI-Powered Instagram Growth for Pro Accounts</p>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Account Setup -->
+            <div class="glass bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6">📊 Connect Your Account</h2>
+                <div class="space-y-4">
+                    <input id="username" type="text" placeholder="@yourusername" 
+                           class="w-full p-4 bg-white/20 rounded-2xl text-white placeholder-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <button onclick="analyzeAccount()" 
+                            class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 px-8 rounded-2xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-rocket mr-2"></i>Analyze My Growth
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="glass bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6">📈 Current Stats</h2>
+                <div id="stats" class="space-y-4 text-lg">
+                    <div class="text-purple-200">Enter username to see analytics...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growth Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Content Analyzer -->
+            <div class="glass bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 lg:col-span-2">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <i class="fas fa-chart-line mr-3 text-green-400"></i>Smart Content Analyzer
+                </h2>
+                <div id="contentAnalysis" class="space-y-6">
+                    <canvas id="performanceChart" height="200"></canvas>
+                    <div id="insights" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- Growth Action Plan -->
+            <div class="glass bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20">
+                <h2 class="text-2xl font-bold text-white mb-6">🎯 Daily Action Plan</h2>
+                <div id="actionPlan" class="space-y-4 text-purple-200">
+                    <div class="p-4 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-2xl border-l-4 border-green-400">
+                        <strong>Post 1 Reel today</strong><br>
+                        <small>Peak time: 7-9 PM</small>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl border-l-4 border-blue-400">
+                        <strong>Engage 30 min</strong><br>
+                        <small>Reply to all comments</small>
+                    </div>
+                </div>
+                <button onclick="generateContentIdeas()" 
+                        class="w-full mt-6 bg-gradient-to-r from-emerald-500 to-teal-500 text-white py-4 px-8 rounded-2xl font-bold hover:from-emerald-600 hover:to-teal-600 transition-all duration-300">
+                    <i class="fas fa-lightbulb mr-2"></i>New Content Ideas
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Ideas -->
+        <div id="contentIdeasSection" class="mt-12 glass bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 hidden">
+            <h2 class="text-2xl font-bold text-white mb-6">💡 Personalized Content Ideas</h2>
+            <div id="contentIdeas" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data structure (in real app, fetch from Instagram Business API)
+        const sampleData = {
+            followers: 12450,
+            engagementRate: 4.2,
+            bestTime: '19:00',
+            topContent: ['Reels', 'Carousels', 'Stories'],
+            growthWeek: [120, 180, 250, 320, 410, 520, 680]
+        };
+
+        let chart;
+
+        function analyzeAccount() {
+            const username = document.getElementById('username').value.replace('@', '');
+            if (!username) {
+                alert('Please enter your Instagram username');
+                return;
+            }
+
+            // Simulate API call
+            setTimeout(() => {
+                updateStats(sampleData);
+                showContentAnalysis(sampleData);
+                document.getElementById('actionPlan').innerHTML = generateActionPlan();
+            }, 1500);
+        }
+
+        function updateStats(data) {
+            const statsEl = document.getElementById('stats');
+            statsEl.innerHTML = `
+                <div class="flex justify-between items-center p-4 bg-gradient-to-r from-blue-500/30 to-purple-500/30 rounded-2xl">
+                    <span><i class="fas fa-users mr-2 text-blue-300"></i>Followers</span>
+                    <span class="text-2xl font-bold text-white">${data.followers.toLocaleString()}</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-gradient-to-r from-green-500/30 to-emerald-500/30 rounded-2xl">
+                    <span><i class="fas fa-heart mr-2 text-green-300"></i>Engagement</span>
+                    <span class="text-2xl font-bold text-white">${data.engagementRate}%</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-gradient-to-r from-orange-500/30 to-yellow-500/30 rounded-2xl">
+                    <span><i class="fas fa-clock mr-2 text-orange-300"></i>Best Time</span>
+                    <span class="text-2xl font-bold text-white">${data.bestTime}</span>
+                </div>
+            `;
+        }
+
+        function showContentAnalysis(data) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            if (chart) chart.destroy();
+            
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Weekly Growth',
+                        data: data.growthWeek,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { labels: { color: 'white' } } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                        x: { ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+                    }
+                }
+            });
+
+            const insightsEl = document.getElementById('insights');
+            insightsEl.innerHTML = `
+                <div class="p-6 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-2xl border border-indigo-400">
+                    <div class="text-3xl mb-2"><i class="fas fa-crown text-yellow-400"></i></div>
+                    <h3 class="font-bold text-white text-lg mb-1">Reels Dominate</h3>
+                    <p class="text-purple-200">Your reels get 3.2x more reach</p>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-2xl border border-emerald-400">
+                    <div class="text-3xl mb-2"><i class="fas fa-bolt text-emerald-400"></i></div>
+                    <h3 class="font-bold text-white text-lg mb-1">Peak Hours</h3>
+                    <p class="text-purple-200">Post between 7-9 PM for max engagement</p>
+                </div>
+            `;
+        }
+
+        function generateActionPlan() {
+            const actions = [
+                '<div class="p-4 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-2xl border-l-4 border-green-400"><strong>Post 1 Reel today</strong><br><small>Peak time: 7-9 PM • Use trending audio</small></div>',
+                '<div class="p-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl border-l-4 border-blue-400"><strong>Engage 30 min</strong><br><small>Reply to all comments + 20 DMs</small></div>',
+                '<div class="p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl border-l-4 border-purple-400"><strong>Story Series</strong><br><small>3-5 stories with polls/questions</small></div>',
+                '<div class="p-4 bg-gradient-to-r from-orange-500/20 to-yellow-500/20 rounded-2xl border-l-4 border-orange-400"><strong>Collab outreach</strong><br><small>DM 5 accounts for shoutouts</small></div>'
+            ];
+            return actions.join('');
+        }
+
+        function generateContentIdeas() {
+            const ideas = [
+                { icon: '🎭', title: 'Behind-the-Scenes Reel', desc: 'Show your process in 15s - hooks in 3s', color: 'from-pink-500 to-rose-500' },
+                { icon: '🔥', title: 'Trend Challenge', desc: 'Jump on viral audio + your unique spin', color: 'from-orange-500 to-yellow-500' },
+                { icon: '💬', title: 'Carousel Q&A', desc: '5 slides answering top comments', color: 'from-blue-500 to-indigo-500' },
+                { icon: '📈', title: 'Before/After Transform', desc: 'Visual proof gets 4x saves', color: 'from-emerald-500 to-teal-500' },
+                { icon: '🎯', title: 'Hook + Value Reel', desc: 'Problem (3s) → Solution (12s)', color: 'from-purple-500 to-violet-500' }
+            ];
+
+            const ideasEl = document.getElementById('contentIdeas');
+            ideasEl.innerHTML = ideas.map(idea => `
+                <div class="p-6 bg-gradient-to-br ${idea.color}/20 rounded-2xl border border-white/30 hover:border-white/50 transition-all duration-300 hover:scale-105">
+                    <div class="text-3xl mb-3">${idea.icon}</div>
+                    <h3 class="font-bold text-white text-xl mb-2">${idea.title}</h3>
+                    <p class="text-purple-200">${idea.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('contentIdeasSection').classList.remove('hidden');
+        }
+
+        // Auto-demo on load
+        window.onload = () => {
+            document.getElementById('username').value = '@yourusername';
+            setTimeout(() => analyzeAccount(), 1000);
+        };
+    </script>
+</body>
+</html>
